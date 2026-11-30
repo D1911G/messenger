@@ -11,6 +11,7 @@ import RegisterPage from "../pages/registerPage/RegisterPage";
 import NotFoundPage from "../pages/notFoundPage/NotFoundPage";
 import AppLayout from "../components/layout/AppLayout";
 import RequireAuth from "../features/auth/RequireAuth";
+import ErrorSnackbar from "../components/ErrorSnackbar";
 
 function App() {
   const theme = useAppSelector((state) => state.ui.theme);
@@ -21,17 +22,20 @@ function App() {
   }, [theme]);
 
   return (
-    <Routes>
-      <Route element={<RequireAuth />}>
-        <Route element={<AppLayout />}>
-          <Route path="/" element={<HomePage />}></Route>
-          <Route path="/chats/:chatId" element={<ChatPage />}></Route>
+    <>
+      <Routes>
+        <Route element={<RequireAuth />}>
+          <Route element={<AppLayout />}>
+            <Route path="/" element={<HomePage />}></Route>
+            <Route path="/chats/:chatId" element={<ChatPage />}></Route>
+          </Route>
         </Route>
-      </Route>
-      <Route path="/login" element={<LoginPage />}></Route>
-      <Route path="/register" element={<RegisterPage />}></Route>
-      <Route path="*" element={<NotFoundPage />}></Route>
-    </Routes>
+        <Route path="/login" element={<LoginPage />}></Route>
+        <Route path="/register" element={<RegisterPage />}></Route>
+        <Route path="*" element={<NotFoundPage />}></Route>
+      </Routes>
+      <ErrorSnackbar />
+    </>
   );
 }
 
