@@ -6,6 +6,7 @@ export type Theme = "light" | "dark";
 type UiState = {
   theme: Theme;
   isInfoPanelOpen: boolean;
+  error: string | null;
 };
 
 const getInitialTheme = (): Theme => {
@@ -21,6 +22,7 @@ const getInitialTheme = (): Theme => {
 const initialState: UiState = {
   theme: getInitialTheme(),
   isInfoPanelOpen: false,
+  error: null,
 };
 
 const uiSlice = createSlice({
@@ -36,8 +38,12 @@ const uiSlice = createSlice({
     toggleInfoPanel(state) {
       state.isInfoPanelOpen = !state.isInfoPanelOpen;
     },
+    setError(state, action: PayloadAction<string | null>) {
+      state.error = action.payload;
+    },
   },
 });
 
-export const { toggleTheme, setTheme, toggleInfoPanel } = uiSlice.actions;
+export const { toggleTheme, setTheme, toggleInfoPanel, setError } =
+  uiSlice.actions;
 export default uiSlice.reducer;

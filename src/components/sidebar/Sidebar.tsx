@@ -2,7 +2,7 @@ import { useNavigate } from "react-router-dom";
 import { useAppDispatch, useAppSelector } from "../../app/hooks/hooks";
 import { toggleTheme } from "../../app/store/uiSlice";
 import { useLogout, useMe } from "../../features/auth/hooks";
-import ChatList from "../chat/ChatList";
+import ChatList from "../chat/chatList/ChatList";
 import styles from "./Sidebar.module.css";
 
 export default function Sidebar() {

@@ -1,5 +1,5 @@
 import { NavLink } from "react-router-dom";
-import type { Chat } from "../../shared/types";
+import type { Chat } from "../../../../shared/types";
 import styles from "./ChatListItem.module.css";
 
 type Props = { chat: Chat };
